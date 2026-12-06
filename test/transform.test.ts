@@ -100,3 +100,16 @@ describe('transform-vue-macro', async () => {
     })
   }
 })
+
+describe('default include filter', () => {
+  const ctx = createContext({
+    imports: ['vue'],
+  })
+
+  it('matches js/ts files with query parameters', () => {
+    expect(ctx.filter('src/foo.ts')).toBe(true)
+    expect(ctx.filter('src/foo.tsx?tsr-split=component')).toBe(true)
+    expect(ctx.filter('src/foo.jsx?v=123')).toBe(true)
+    expect(ctx.filter('src/foo.css?inline')).toBe(false)
+  })
+})
